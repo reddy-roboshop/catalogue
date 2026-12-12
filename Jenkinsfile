@@ -13,9 +13,14 @@ pipeline {
                 }
             }
         }
-        stage('Build') {
+        stage('Install Dependies') {
             steps {
-                echo "Build ${appVersion}"
+                script {
+                    sh """
+                        npm install 
+                    """
+
+                }
             }
         }
         stage('Test') {
