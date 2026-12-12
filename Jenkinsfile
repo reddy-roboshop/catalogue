@@ -21,7 +21,6 @@ pipeline {
         stage('Test') {
             steps {
                 echo "Test"
-                echo "i am taking course ${course}"
             }
         }
         stage('Deploy') {
