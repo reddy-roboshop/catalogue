@@ -15,7 +15,7 @@ pipeline {
         }
         stage('Build') {
             steps {
-                echo "Build ${appVesion}"
+                echo "Build ${appVersion}"
             }
         }
         stage('Test') {
