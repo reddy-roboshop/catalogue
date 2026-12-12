@@ -1,14 +1,14 @@
 pipeline {
     agent any
     environment {
-        course = "jenkins"
+        def appVersion = ""
     }
     stages {
         stage('Read Version') {
             steps {
                 script {
                     def packageJSON = readJSON file: 'package.json'
-                    def appVersion = packageJSON.version
+                    appVersion = packageJSON.version
                     echo "The application version is ${appVersion}"
                 }
             }
