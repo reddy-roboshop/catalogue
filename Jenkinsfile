@@ -4,13 +4,13 @@ pipeline {
         course = "jenkins"
     }
     stages {
-        stage ('Read Version') {
+        stage('Read Version') {
             steps {
-              script {
-                  def packageJson = readJSON file: 'package.json'
-                  def appVersion = packageJSON.version
-                  echo "the application version is ${appVersion}"
-              }
+                script {
+                    def packageJSON = readJSON file: 'package.json'
+                    def appVersion = packageJSON.version
+                    echo "The application version is ${appVersion}"
+                }
             }
         }
         stage('Build') {
