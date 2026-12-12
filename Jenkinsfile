@@ -23,9 +23,13 @@ pipeline {
                 }
             }
         }
-        stage('Test') {
+        stage('Docker Build') {
             steps {
-                echo "Test"
+                script {
+                    sh """
+                        docker build -t catalogue:${appVersion}
+                    """
+                }
             }
         }
         stage('Deploy') {
